@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Key Management{% endblock %}
+{% block content %}
+<div class="mb-4"><h1>Key Management</h1><p class="text-secondary mb-0">Generate AES-256 keys. Only information about a key is saved, never the key itself.</p></div>
+<section class="panel mb-3">
+  <h2><i class="bi bi-key"></i> Generate a key</h2>
+  <form class="d-flex flex-wrap gap-2" method="post" action="{% url 'keys' %}">
+    {% csrf_token %}
+    <input class="form-control label-input" name="label" maxlength="100" placeholder="Label, for example: Semester documents" aria-label="Key label">
+    <button class="btn btn-primary"><i class="bi bi-stars"></i> Generate AES-256 key</button>
+  </form>
+  {% if new_key %}{% include "_key_box.html" %}{% endif %}
+</section>
+<section class="panel">
+  <h2><i class="bi bi-list-ul"></i> Key records</h2>
+  {% if records %}
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Label</th><th>Key ID</th><th>Algorithm</th><th>Created</th><th>Files</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      {% for record in records %}
+        <tr>
+          <td>{{ record.label }}</td>
+          <td><code>{{ record.fingerprint|slice:":8" }}</code></td>
+          <td class="text-nowrap">{{ record.algorithm }}</td>
+          <td class="small text-secondary"><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:'Y-m-d H:i' }} UTC</time></td>
+          <td>{{ record.files_count }}</td>
+          <td class="text-end text-nowrap">
+            <form class="d-inline" method="post" action="{% url 'rename_key' record.id %}" data-prompt="New label for this key:">
+              {% csrf_token %}<input type="hidden" name="label" value="{{ record.label }}">
+              <button class="btn btn-sm btn-outline-primary me-1">Rename</button>
+            </form>
+            <form class="d-inline" method="post" action="{% url 'delete_key' record.id %}" data-confirm="Delete the record &quot;{{ record.label }}&quot;?">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger" aria-label="Delete" {% if record.files_count %}disabled{% endif %}><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="text-secondary mb-0">No keys yet.</p>{% endif %}
+</section>
+{% endblock %}

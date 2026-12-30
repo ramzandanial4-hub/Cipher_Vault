@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if register %}Register{% else %}Sign in{% endif %}{% endblock %}
+{% block guest %}
+<div class="center-screen">
+  <form class="panel auth-card" method="post">
+    {% csrf_token %}
+    <div class="brand justify-content-center"><i class="bi bi-shield-lock-fill"></i> CipherVault</div>
+    <p class="text-secondary text-center">
+      {% if register %}Create your account (password: 8+ characters, not a common one){% else %}Sign in to your secure vault{% endif %}
+    </p>
+    <label class="form-label" for="username">Username</label>
+    <input class="form-control mb-3" id="username" name="username" value="{{ username }}" maxlength="150" autocomplete="username" required>
+    {% if register %}
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control mb-3" id="email" name="email" type="email" value="{{ email }}" autocomplete="email" required>
+    {% endif %}
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" maxlength="128" autocomplete="{% if register %}new-password{% else %}current-password{% endif %}" required>
+    {% if register %}
+      <label class="form-label" for="confirm">Confirm password</label>
+      <input class="form-control mb-3" id="confirm" name="confirm" type="password" maxlength="128" autocomplete="new-password" required>
+    {% endif %}
+    <button class="btn btn-primary w-100">{% if register %}Register{% else %}Sign in{% endif %}</button>
+    <p class="text-center small mt-3 mb-0">
+      {% if register %}Already registered? <a href="{% url 'login' %}">Sign in</a>
+      {% else %}No account? <a href="{% url 'register' %}">Create one</a>{% endif %}
+    </p>
+  </form>
+</div>
+{% endblock %}

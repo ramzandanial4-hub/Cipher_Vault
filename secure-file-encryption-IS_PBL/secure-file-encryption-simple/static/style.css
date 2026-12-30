@@ -1,0 +1,70 @@
+/* Dark navy cybersecurity theme with blue and purple accents */
+:root[data-bs-theme="dark"] {
+  --bs-body-bg: #080d1c;
+  --bs-body-color: #e4e9f7;
+  --bs-border-color: #232e52;
+  --panel: #101833;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+}
+
+body { background: radial-gradient(circle at 80% -10%, #1d1b4b 0, var(--bs-body-bg) 45%) fixed; min-height: 100vh; }
+h1 { font-size: 1.6rem; font-weight: 700; }
+h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
+h2 i, .stat > i { color: #a78bfa; }
+
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; flex-shrink: 0; background: #0b1128; border-right: 1px solid var(--bs-border-color);
+  padding: 1.25rem .75rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: .5rem; font-size: 1.3rem; font-weight: 800; padding: 0 .75rem 1rem; }
+.brand i { color: var(--purple); }
+.side-link { display: flex; gap: .75rem; align-items: center; width: 100%; padding: .65rem .85rem; margin-bottom: .2rem;
+  border: 0; border-radius: .6rem; background: none; color: #9aa6c8; text-decoration: none; text-align: left; }
+.side-link:hover { background: #172144; color: #fff; }
+.side-link.active { background: linear-gradient(90deg, var(--blue), var(--purple)); color: #fff; }
+.side-link.logout:hover { background: #3b1424; color: #fda4af; }
+
+.content { flex: 1; min-width: 0; }
+.topbar { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.5rem; border-bottom: 1px solid var(--bs-border-color); }
+.badge-algo { border: 1px solid #4c3a94; background: #1c1745; color: #c4b5fd; border-radius: 2rem; padding: .25rem .8rem; font-size: .8rem; }
+main { padding: 1.5rem; max-width: 1250px; margin: 0 auto; }
+.menu-button, .backdrop { display: none; }
+
+.panel { background: var(--panel); border: 1px solid var(--bs-border-color); border-radius: 1rem; padding: 1.25rem; box-shadow: 0 10px 30px #0004; }
+.stat { display: flex; align-items: center; gap: 1rem; height: 100%; }
+.stat > i { font-size: 1.9rem; }
+.stat-value { font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+
+.table { --bs-table-bg: transparent; }
+.table th { color: #8f9bc0; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.file-name { max-width: 280px; overflow-wrap: anywhere; }
+
+.btn-primary { background: linear-gradient(90deg, var(--blue), var(--purple)); border: 0; }
+.btn-primary:disabled { background: #34406b; }
+.form-control, .form-select { background-color: #0a1023; }
+
+.dropzone { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; cursor: pointer;
+  border: 2px dashed #39467a; border-radius: 1rem; padding: 2rem 1rem; }
+.dropzone:hover, .dropzone.over, .dropzone:focus-within { border-color: var(--purple); background: #171d45; }
+.dropzone i { font-size: 2.5rem; color: var(--blue); }
+
+.preview { display: block; max-width: 100%; max-height: 320px; border-radius: .75rem; border: 1px solid var(--bs-border-color); }
+.key-box { margin-top: 1rem; border: 1px solid #4c3a94; border-radius: .75rem; padding: 1rem; background: #0a1023; }
+.key-box code { display: block; word-break: break-all; font-size: 1rem; color: #93c5fd; }
+.label-input { max-width: 380px; }
+
+.center-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.auth-card { width: 100%; max-width: 400px; }
+.toast-area { position: fixed; right: 1rem; top: 4.5rem; width: min(380px, calc(100vw - 2rem)); z-index: 2000; }
+
+/* Phones and small tablets: the sidebar slides in */
+@media (max-width: 900px) {
+  .sidebar { position: fixed; z-index: 1000; left: -260px; transition: left .2s; }
+  .sidebar.open { left: 0; }
+  .backdrop { display: block; position: fixed; inset: 0; background: #0009; z-index: 999; }
+  .menu-button { display: inline-block; }
+  main, .topbar { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Anything marked "hidden" stays hidden, even if Bootstrap gives it a display style */
+[hidden] { display: none !important; }

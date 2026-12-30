@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CipherVault - {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% if user.is_authenticated %}
+{% with current=request.resolver_match.url_name %}
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> CipherVault</div>
+    <nav>
+      <a class="side-link {% if current == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard</a>
+      <a class="side-link {% if current == 'upload' %}active{% endif %}" href="{% url 'upload' %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Upload Files</a>
+      <a class="side-link {% if current == 'encrypt' %}active{% endif %}" href="{% url 'encrypt' %}"><i class="bi bi-lock" aria-hidden="true"></i> File Encryption</a>
+      <a class="side-link {% if current == 'decrypt' %}active{% endif %}" href="{% url 'decrypt' %}"><i class="bi bi-unlock" aria-hidden="true"></i> File Decryption</a>
+      <a class="side-link {% if current == 'keys' %}active{% endif %}" href="{% url 'keys' %}"><i class="bi bi-key" aria-hidden="true"></i> Key Management</a>
+      <a class="side-link {% if current == 'logs' %}active{% endif %}" href="{% url 'logs' %}"><i class="bi bi-clock-history" aria-hidden="true"></i> Activity Logs</a>
+      <a class="side-link {% if current == 'profile' %}active{% endif %}" href="{% url 'profile' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> Profile</a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="side-link logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</button>
+      </form>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+  <div class="content">
+    <header class="topbar">
+      <button type="button" class="btn btn-outline-secondary menu-button" id="menu-button" aria-label="Menu"><i class="bi bi-list"></i></button>
+      <span class="badge-algo"><i class="bi bi-shield-check"></i> AES-256-GCM</span>
+      <span class="ms-auto text-secondary"><i class="bi bi-person"></i> {{ user.username }}</span>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% endwith %}
+{% else %}
+  {% block guest %}{% endblock %}
+{% endif %}
+
+<div class="toast-area" id="toasts" aria-live="polite">
+  {% for message in messages %}
+    <div class="alert alert-{% if message.level_tag == 'error' %}danger{% else %}success{% endif %} d-flex gap-2 shadow toast-message">
+      <span class="flex-grow-1">{{ message }}</span>
+      <button type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

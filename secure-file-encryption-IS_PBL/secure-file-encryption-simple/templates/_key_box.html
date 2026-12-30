@@ -1,0 +1,12 @@
+{# Shows a newly generated key. It is never stored on the server. #}
+<div class="key-box" data-key="{{ new_key }}" {% if not new_key %}hidden{% endif %}>
+  <div class="alert alert-warning small"><i class="bi bi-exclamation-triangle-fill"></i> <strong>Save this key now.</strong>
+    The server does not store it. If you lose it, your encrypted files can never be recovered.</div>
+  <code>••••••••••••••••••••••••••••••••••••••••••••</code>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button type="button" class="btn btn-sm btn-outline-light show-key">Show</button>
+    <button type="button" class="btn btn-sm btn-outline-light copy-key"><i class="bi bi-clipboard"></i> Copy</button>
+    <button type="button" class="btn btn-sm btn-primary save-key"><i class="bi bi-download"></i> Download key</button>
+    {% if new_key %}<a class="btn btn-sm btn-link" href="{% url 'keys' %}">Clear from screen</a>{% endif %}
+  </div>
+</div>

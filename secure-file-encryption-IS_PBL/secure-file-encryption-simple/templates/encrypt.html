@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}File Encryption{% endblock %}
+{% block content %}
+<div class="mb-4"><h1>File Encryption</h1><p class="text-secondary mb-0">Protect your files and images with AES-256-GCM authenticated encryption.</p></div>
+<section class="panel mb-3">
+  <h2><i class="bi bi-lock"></i> Encrypt a file</h2>
+  {% if selected %}
+  <form id="encrypt-form" method="post" action="{% url 'encrypt_action' selected.id %}">
+    {% csrf_token %}
+    <p>Selected: <strong class="file-name selected-name">{{ selected.original_name }}</strong></p>
+    <button type="button" class="btn btn-outline-primary mb-3" id="generate-key" data-url="{% url 'keys' %}"><i class="bi bi-stars"></i> Generate new key</button>
+    <div class="text-secondary small mb-2">...or paste / load a key that you already have:</div>
+    {% include "_key_input.html" with id="aes-key" %}
+    {% include "_key_box.html" %}
+    <label class="form-check mt-3" id="saved-row" hidden>
+      <input type="checkbox" class="form-check-input" id="saved-key">
+      <span class="form-check-label">I have saved my key in a safe place</span>
+    </label>
+    <label class="form-check mt-3">
+      <input type="checkbox" class="form-check-input" name="delete_original" checked>
+      <span class="form-check-label">Delete the unencrypted original from the server (recommended)</span>
+    </label>
+    <button class="btn btn-primary mt-3" id="encrypt-button" disabled><i class="bi bi-lock-fill"></i> Encrypt file</button>
+    <div class="my-3 progress-area" hidden>
+      <div class="small text-secondary mb-1 progress-label"></div>
+      <div class="progress"><div class="progress-bar progress-bar-striped progress-bar-animated"></div></div>
+    </div>
+  </form>
+  {% else %}
+    <p class="text-secondary mb-0">Select a file from the table below. New files and images are added on the Upload Files page.</p>
+  {% endif %}
+  {% if done %}
+  <div class="alert alert-success mt-3 mb-0" id="encrypted-box">
+    <i class="bi bi-check-circle-fill"></i> <strong>Encrypted:</strong> {{ done.original_name }}
+    <div class="small font-monospace text-break">Nonce: {{ done.encrypted.nonce }}</div>
+    <a class="btn btn-sm btn-success mt-2" href="{% url 'download' done.id %}"><i class="bi bi-download"></i> Download encrypted file</a>
+  </div>
+  {% endif %}
+</section>
+<section class="panel"><h2><i class="bi bi-folder"></i> My files</h2>{% include "_files.html" %}</section>
+{% endblock %}

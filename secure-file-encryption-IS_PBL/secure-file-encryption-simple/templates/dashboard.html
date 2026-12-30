@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4"><h1>Security Dashboard</h1><p class="text-secondary mb-0">Overview of your protected files and recent events.</p></div>
+<div class="row g-3 mb-3">
+  {% for label, value, icon in stats %}
+  <div class="col-sm-6 col-xl-3">
+    <div class="panel stat"><i class="bi {{ icon }}"></i>
+      <div><div class="stat-value">{{ value }}</div><div class="text-secondary small">{{ label }}</div></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<section class="panel mb-3">
+  <h2><i class="bi bi-shield-check"></i> Security status</h2>
+  {% if warnings %}
+    <p class="text-warning"><i class="bi bi-exclamation-triangle-fill"></i> <strong>Needs your attention</strong></p>
+    {% for warning in warnings %}<div class="small mb-1">• {{ warning }}</div>{% endfor %}
+  {% else %}
+    <p class="text-success"><i class="bi bi-check-circle-fill"></i> <strong>All good</strong></p>
+  {% endif %}
+  <div class="small text-secondary mt-2">Encryption: AES-256-GCM · Keys are never stored on the server.</div>
+</section>
+<section class="panel">
+  <h2><i class="bi bi-clock-history"></i> Recent activity</h2>
+  {% include "_logs.html" %}
+  <a class="d-inline-block mt-3" href="{% url 'logs' %}">View all activity</a>
+</section>
+{% endblock %}

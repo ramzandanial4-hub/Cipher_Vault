@@ -1,0 +1,9 @@
+<label class="form-label" for="{{ id }}">AES-256 key</label>
+<div class="input-group">
+  <input class="form-control font-monospace key-field" id="{{ id }}" name="key" type="password" placeholder="44 character Base64 key" autocomplete="off" spellcheck="false">
+  <button type="button" class="btn btn-outline-secondary toggle-key" aria-label="Show or hide key"><i class="bi bi-eye"></i></button>
+  <label class="btn btn-outline-secondary mb-0"><i class="bi bi-folder2-open"></i> Load .key
+    <input type="file" accept=".key,.txt" class="visually-hidden load-key">
+  </label>
+</div>
+<div class="text-warning small mt-1 key-warning" hidden>This is not a valid AES-256 key yet.</div>

@@ -1,0 +1,8 @@
+# Secrets and user data: never commit these
+.secret_key
+db.sqlite3
+storage/
+logs/
+*.key
+venv/
+__pycache__/
